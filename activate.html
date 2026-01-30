@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #111;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: #111;
+      color: white;
+      padding: 8px 60px;
+      display: flex;
+      position: sticky;
+      z-index: 1000;
+      width: 100%;
+      top: 0;
+      justify-content: flex-end;
+    }
+
+    .top-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 24px;
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      min-width: 140px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .menu a:hover {
+      background: #f3f5f7;
+    }
+
+    .dropdown:hover .menu {
+      display: block;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #4f5dff;
+    }
+
+    .nav a {
+      margin: 0 15px;
+      font-weight: 500;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 25px;
+      border: 1px solid #4f5dff;
+      background: white;
+      color: #4f5dff;
+      cursor: pointer;
+    }
+
+    /* MAIN */
+    .container {
+      display: flex;
+      gap: 60px;
+      padding: 60px;
+    }
+
+    .left {
+      width: 40%;
+    }
+
+    .left h1 {
+      font-size: 40px;
+      font-family: Georgia, serif;
+      margin-bottom: 8px;
+    }
+
+    .left p {
+      margin-bottom: 30px;
+    }
+
+    .left p a {
+      color: #4f5dff;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input {
+      padding: 14px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .primary {
+      background: #4f5dff;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .terms {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .terms a {
+      color: #4f5dff;
+    }
+
+    /* RIGHT */
+    .right {
+      width: 60%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .card {
+      text-align: center;
+    }
+
+    .img-box {
+      width: 220px;
+      height: 170px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* image ko stretch karega */
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* RESPONSIVE KRNE K LIYE*/
+    /* tablet  */
+    @media (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left, .right {
+        width: 100%;
+      }
+    }
+    /* mobile */
+    @media (max-width: 768px) {
+      .navbar, .topbar {
+        padding: 20px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .right {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="top-right">
+      <div class="dropdown">
+        <i class="fa-solid fa-globe"></i>
+        <button>English ▾</button>
+        <div class="menu">
+          <a href="#">English</a>
+          <a href="#">Hindi</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <i class="fa-solid fa-user"></i>
+        <button>Log in ▾</button>
+        <div class="menu">
+          <a href="#">Member login</a>
+          <a href="#">Employer login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="logo">ochar</div>
+    <nav class="nav">
+      <a href="#">Shop Plans</a>
+      <a href="#">Member Resources</a>
+      <a href="#">For Brokers</a>
+      <a href="#">About Us</a>
+    </nav>
+    <button class="nav-btn">Find a Doctor</button>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <section class="left">
+      <h1>Create an account</h1>
+      <p>Already have an account? <a href="#">Log in</a></p>
+
+      <form>
+        <label>Email</label>
+        <input type="email" placeholder="Enter email address">
+
+        <label>Password</label>
+        <input type="password" placeholder="Create a password">
+
+        <button class="primary">Create account</button>
+      </form>
+
+      <p class="terms">
+        By creating an account, you agree to our
+        <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <div class="img-box">
+          <img src="https://static.digit.in/OTT/v2/images/munna-bhai-mbbs-782044.jpg">
+        </div>
+        <h3>Get virtual care 24/7</h3>
+        <p>Talk to a provider any time</p>
+      </div>
+
+      <div class="card">
+        <div class="img-box">
+          <img src="https://i.pinimg.com/736x/a1/78/23/a17823b49fd7908dae841ef2e0f6b8d6.jpg">
+        </div>
+        <h3>Renew prescriptions</h3>
+        <p>Without an office visit</p>
+      </div>
+
+      <div class="card">
+        <div class="img-box">
+          <img src="https://i.pinimg.com/736x/c6/49/a0/c649a05dd7c0fc8dd66b617b11dced53.jpg">
+        </div>
+        <h3>See what’s covered</h3>
+        <p>And how to save on care</p>
+      </div>
+
+      <div class="card">
+        <div class="img-box">
+          <img src="https://i.pinimg.com/736x/60/66/01/6066015f397ba712c090d94688578906.jpg">
+        </div>
+        <h3>Have peace of mind</h3>
+        <p>Track claims, bills, and more</p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

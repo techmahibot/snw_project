@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oscar – Virtual Care</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+
+</head>
+<style>
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    background: #f8f7f4;
+    color: #111;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+    background: #111;
+    color: white;
+    padding: 8px 60px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 24px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: white;
+    min-width: 140px;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px 14px;
+    color: #111;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background: #f3f5f7;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4c5cff;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #111;
+    font-weight: 500;
+}
+
+.nav-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid #4c5cff;
+    background: white;
+    color: #4c5cff;
+    cursor: pointer;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* ===== MEMBER SECTION ===== */
+.member-section {
+    background: #f8f7f4;
+    padding: 100px 60px;
+    text-align: center;
+}
+
+.member-section h2 {
+    margin-bottom: 80px;
+}
+
+.features {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+}
+
+.feature h3 {
+    font-size: 22px;
+    margin: 28px 0 12px;
+}
+
+.feature p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.feature a {
+    color: black;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+/* ===== CIRCULAR IMAGES ===== */
+.circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.section {
+    padding: 80px 60px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.text {
+    flex: 1;
+}
+
+.text p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #333;
+    max-width: 520px;
+}
+
+.text a {
+    display: inline-block;
+    margin-top: 24px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #4c5cff;
+    font-size: 18px;
+}
+
+.image {
+    flex: 1;
+    text-align: center;
+}
+
+.image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #111;
+    color: #aaa;
+    margin-top: 50px;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    h2,
+    .text h3 {
+        font-size: 34px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+<body>
+    <!-- TOP BLACK BAR -->
+    <div class="topbar">
+        <div class="topbar-right">
+            <div class="dropdown">
+                <i class="fa-solid fa-globe"></i>
+                <button class="dropbtn">English ▾</button>
+                <div class="dropdown-content">
+                    <a href="#">English</a>
+                    <a href="#">Hindi</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <i class="fa-solid fa-user"></i>
+                <button class="dropbtn">Log in ▾</button>
+                <div class="dropdown-content">
+                    <a href="#">Member login</a>
+                    <a href="#">Employer login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <p class="nav-btn">Near by Doctor</p>
+
+        <nav>
+            <a href="#">Shop Plans</a>
+            <a href="#">Member Resources</a>
+            <a href="#">For Brokers & Providers</a>
+            <a href="#">About Us</a>
+        </nav>
+        <div class="logo">ocher</div>
+
+    </header>
+
+    <hr>
+
+
+    <section class="member-section">
+        <h2>
+            Find in-network doctors and<br />
+            facilities near you
+        </h2>
+
+        <div class="features">
+            <div class="feature">
+                <div class="circle">
+                    <img src="https://i.pinimg.com/736x/65/65/53/6565530ccd07c374a66253cd90313ce1.jpg"
+                        alt="Access account" />
+                </div>
+                <h3>Just browsing?</h3>
+                <p>
+                    Explore your plan’s drug formularies and in-<br>
+                    network doctors near you
+                </p>
+                <a href="#">Search Network</a>
+            </div>
+
+            <div class="feature">
+                <div class="circle">
+                    <img src="https://i.pinimg.com/736x/9b/97/ba/9b97ba797b778bee881c75532d0ba1ca.jpg"
+                        alt="Pay seamlessly" />
+                </div>
+                <h3>Already a member?</h3>
+                <p>
+                    Log in to browse your covered medications,<br>
+                    doctors and facilities near you
+                </p>
+                <a href="activate.html">Login To Search</a>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+    <!-- SECTION 1: Virtual Urgent Care -->
+    <section class="section">
+        <h2>Prefer virtual care? We got you<br> covered!</h2>
+        <br><br><br>
+        <div class="container">
+
+
+            <div class="image">
+                <img src="https://i.pinimg.com/736x/f6/30/62/f6306245d0d6d785bf208c486260c36c.jpg" alt="Virtual Urgent Care" />
+            </div>
+
+
+            <div class="text">
+                
+                <h3>24/7 Virtual Urgent Care for $0¹ (yes, really)</h3>
+                <p>
+                    When you’re sick in bed, feel free to stay there. Just talk to or message with a provider and
+                    they’ll help with a diagnosis, new prescription, or refill in as little as 15 minutes.
+                </p>
+                <a href="#">Learn more about Virtual Urgent Care →</a>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 2: Primary Care -->
+    <section class="section">
+        <div class="container">
+
+
+            <div class="text">
+                <h3>Oscar Primary Care brings routine visits to your living room</h3>
+                <p>
+                    With Oscar you get $0 virtual primary care visits (in select areas). Simply choose a provider and
+                    update your health history to kick off your visit by phone, video chat, or messaging.
+                </p>
+                <a href="#">Learn more about Oscar Primary Care →</a>
+            </div>
+
+
+            <div class="image">
+                <img src="https://i.pinimg.com/736x/b4/51/07/b45107e73705b3c583a1e744e94168f5.jpg" alt="Oscar Primary Care" />
+            </div>
+
+
+        </div>
+    </section>
+
+    <footer class="footer">
+  <p>©️ 2026 Ochar Health. All rights reserved.</p>
+</footer>
+
+
+</body>
+
+</html>
